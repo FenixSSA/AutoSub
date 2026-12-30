@@ -1,0 +1,8 @@
+Kitten TTS 2 Nano and Pico — KittenML, Apache License 2.0 (see TinyASR-LICENSE.txt).
+Optional model revisions, identifiers and digests in Voices.json. Phonetic mappings
+adapted from KittenML/KittenTTS (7dbd28f8d5183a2c1657675977813c91fb6d2c0c) and
+hexgrad/misaki 0.9.4 (Apache 2.0). This implementation uses eSpeak NG for all languages.
+eSpeak NG 1.52.0 (standalone unmodified CLI and pronunciation data). See COPYING and
+COPYING.*. Corresponding source in Vendor/Voice/espeak-ng-1.52.0.tar.gz in this project.
+Build instructions in Scripts/build-voice.sh. https://github.com/espeak-ng/espeak-ng
+ONNX Runtime, Microsoft, MIT. See ONNXRuntime-LICENSE.txt.

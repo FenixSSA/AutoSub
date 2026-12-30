@@ -1,0 +1,19 @@
+AutoSub
+Copyright 2026 AutoSub contributors
+
+The original AutoSub code is licensed under the Apache License, Version 2.0.
+
+This distribution includes or uses separate third-party components and works
+under their original licenses. The root license does not change those licenses.
+See Resources/Third-Party-Notices.txt, Resources/Speech-Notices.txt,
+Resources/ONNX-Runtime-ThirdPartyNotices.txt and
+Resources/Sherpa-ONNX-Components-Notices.txt for attribution and notices.
+See the corresponding original licenses in Resources/ and Vendor/.
+
+TinyASR source files Vendor/TinyASR/src/session.rs and src/model.rs have been
+modified by AutoSub contributors; those files carry modification notices.
+The Sherpa-ONNX binary runtime is obtained as a verified build-time download
+from its official upstream release; the archive itself is not included in the
+repository.
+The eSpeak NG 1.52.0 source archive and its original license texts are retained
+in Vendor/Voice/; eSpeak NG is invoked as a standalone program.

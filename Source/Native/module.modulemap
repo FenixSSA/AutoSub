@@ -1,0 +1,4 @@
+module AutoSubNative {
+    header "AutoSubNative.h"
+    export *
+}

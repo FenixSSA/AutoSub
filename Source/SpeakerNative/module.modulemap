@@ -1,0 +1,4 @@
+module AutoSubSpeaker {
+    header "AutoSubSpeaker.h"
+    export *
+}

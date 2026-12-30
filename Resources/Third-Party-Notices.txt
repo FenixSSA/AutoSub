@@ -1,0 +1,43 @@
+AutoSub
+TinyASR 0.1.0 / C API 10
+Copyright Dmitry Karaush and contributors
+Source: https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+Apache License 2.0 (see TinyASR-LICENSE.txt).
+Local AutoSub modifications to src/session.rs and src/model.rs resolve timed
+units before live sentence detection and supply missing CJK script rules.
+Model files are unchanged.
+
+TinyASR models — TelegramMessenger/TinyASR
+Revision 0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239
+https://huggingface.co/TelegramMessenger/TinyASR
+Apache License 2.0 (see TinyASR-Models-LICENSE.txt).
+Uzbek training collaboration with kotib.ai.
+The model files are downloaded on demand. Models.json contains the published SHA-256 for each archive.
+
+Silero VAD — Silero Team
+https://github.com/snakers4/silero-vad
+MIT (see Silero-VAD-LICENSE.txt).
+AutoSub uses the ONNX weights pinned in Models.json and the TinyASR inference implementation.
+
+M2M100 418M — Meta AI
+Base model MIT, https://huggingface.co/facebook/m2m100_418M/tree/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636
+CTranslate2 INT8 conversion by mydubber-org, revision 71ff251591f41fa743595db5577a144460d77296.
+https://huggingface.co/mydubber-org/m2m100-418M-ct2-int8
+The conversion and original SentencePiece model are downloaded as pinned files. See M2M100-LICENSE.txt.
+
+CTranslate2 4.8.3, OpenNMT and SYSTRAN, MIT. SentencePiece 0.2.1, Google, Apache 2.0.
+The native translator also links Ruy (Apache 2.0), cpuinfo (BSD-2-Clause) and spdlog (MIT).
+See the corresponding license files and the source commits in Vendor/Translation/Sources.tsv.
+
+CAM++ speaker embeddings — modelscope/3D-Speaker, Apache 2.0.
+VoxCeleb export published by sherpa-onnx, from the pinned speaker-embedding-models revision.
+https://github.com/modelscope/3D-Speaker
+https://huggingface.co/csukuangfj/speaker-embedding-models/tree/0743f301363dec56491a490f6d6cbc9d67f9a3bf
+Optional model SHA-256: 357a834f702b80161e5b981182c038e18553c1f2ca752ed6cec2052365d4129b.
+Sherpa-ONNX v2.0.1, Apache 2.0. The bundled CPU runtime uses ONNX Runtime, MIT.
+See Sherpa-ONNX-LICENSE.txt and ONNX-Runtime-LICENSE.txt.
+Official build-time download (not included in the repository): https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-v2.0.1-osx-arm64-shared-no-tts-lib.tar.bz2
+SHA-256: ac5594ad237db56ec4a6c4b3fc48700441b33a07bb71c235f35530a52a93f2e3.
+Sherpa-ONNX component license notices: Sherpa-ONNX-Components-Notices.txt.
+ONNX Runtime v1.28.2 third-party notices: ONNX-Runtime-ThirdPartyNotices.txt
+(source: https://github.com/microsoft/onnxruntime/blob/v1.28.2/ThirdPartyNotices.txt).

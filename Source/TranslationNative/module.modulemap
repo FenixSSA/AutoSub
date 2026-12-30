@@ -1,0 +1,4 @@
+module AutoSubMT {
+    header "AutoSubMT.h"
+    export *
+}
