@@ -87,6 +87,8 @@ Please report reproducible issues with the macOS version, Mac model, engine and 
 
 ## License and credits
 
+Copyright © 2026 FenixSSA and contributors.
+
 Original AutoSub code is licensed under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). Third-party source, models, libraries and pronunciation data retain their original, separate licenses. In particular, eSpeak NG is distributed as a standalone GPL-3.0 program and its corresponding source is included in `Vendor/Voice/`. The application invokes it as a separate process; the root license does not relicense eSpeak NG or other third-party components.
 
 See the [third-party notices](Resources/Third-Party-Notices.txt), [speech notices](Resources/Speech-Notices.txt), [ONNX Runtime third-party notices](Resources/ONNX-Runtime-ThirdPartyNotices.txt) and [Sherpa-ONNX component notices](Resources/Sherpa-ONNX-Components-Notices.txt). Thanks to TinyASR, Silero, Meta AI, CTranslate2, SentencePiece, KittenML, Sherpa-ONNX, ONNX Runtime, eSpeak NG, and all their contributors.
