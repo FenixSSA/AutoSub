@@ -4,11 +4,12 @@ cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 export TMPDIR="$PWD/build/tmp"
 export CARGO_HOME="$PWD/build/CargoHome"
-export CARGO_TARGET_DIR="$PWD/build/Rust"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/build/Rust}"
 export MACOSX_DEPLOYMENT_TARGET=14.2
 cache="$PWD/build/ModuleCache"
 mkdir -p "$TMPDIR" "$cache"
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
+app="${AUTOSUB_APP_PATH:-$PWD/build/AutoSub.app}"
 export CLANG_MODULE_CACHE_PATH="$cache"
 if [ ! -f build/MT/output/libAutoSubMT.dylib ] || [ Source/TranslationNative/AutoSubMT.cpp -nt build/MT/output/libAutoSubMT.dylib ] || [ Source/TranslationNative/CMakeLists.txt -nt build/MT/output/libAutoSubMT.dylib ]; then
     Scripts/build-mt.sh
@@ -25,9 +26,8 @@ xcrun --sdk macosx clang -std=c17 -O2 -arch arm64 -isysroot "$sdk" -mmacosx-vers
     -I Vendor/Speaker -c Source/SpeakerNative/AutoSubSpeaker.c -o build/AutoSubSpeaker.o
 xcrun --sdk macosx swiftc -O -j 2 -swift-version 5 -target arm64-apple-macos14.2 -sdk "$sdk" \
     -module-cache-path "$cache" -I Source/Native -I Source/TranslationNative -I Source/SpeakerNative -Xcc -I -Xcc "$PWD/Vendor/TinyASR/include" \
-    Source/*.swift build/AudioIO.o build/AutoSubSpeaker.o build/Rust/release/libtinyasr.a -lz -L build/MT/output -lAutoSubMT \
+    Source/*.swift build/AudioIO.o build/AutoSubSpeaker.o "$CARGO_TARGET_DIR/release/libtinyasr.a" -lz -L build/MT/output -lAutoSubMT \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks -o build/AutoSubExecutable
-app="$PWD/build/AutoSub.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Frameworks"
 cp Resources/Info.plist "$app/Contents/Info.plist"
 for locale in ru en; do
