@@ -21,7 +21,7 @@ sdk="$(xcrun --sdk macosx --show-sdk-path)"
 
 xcrun --sdk macosx clang -std=c17 -O2 -arch arm64 -isysroot "$sdk" -mmacosx-version-min=14.2 \
     -I Vendor/TinyASR/include -c Source/Native/AudioIO.c -o "$output/AudioIO.o"
-xcrun --sdk macosx swiftc -O -swift-version 5 -target arm64-apple-macos14.2 -sdk "$sdk" \
+xcrun --sdk macosx swiftc -O -j 2 -swift-version 5 -target arm64-apple-macos14.2 -sdk "$sdk" \
     -module-cache-path "$CLANG_MODULE_CACHE_PATH" -I Source/Native -Xcc -I -Xcc "$PWD/Vendor/TinyASR/include" \
     Source/ModelStore.swift Source/Recognizer.swift Tests/TinyASRAB.swift "$output/AudioIO.o" "$library" -lz \
     -o "$output/TinyASRAB"
