@@ -1,7 +1,7 @@
 AutoSub
 TinyASR 0.1.0 / C API 10
 Copyright Dmitry Karaush and contributors
-Source: https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+Source: https://github.com/dkaraush/tinyasr/tree/2d3539463b67ebf8b5c9e60a7e4b02a68ed87114
 Apache License 2.0 (see TinyASR-LICENSE.txt).
 Local AutoSub modifications to src/session.rs and src/model.rs resolve timed
 units before live sentence detection and supply missing CJK script rules.

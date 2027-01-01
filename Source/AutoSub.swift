@@ -691,8 +691,10 @@ enum RunStatus: String {
     private var quitting = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let root = FileManager.default.homeDirectoryForCurrentUser
+        let defaultRoot = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/AutoSub", isDirectory: true)
+        let root = ProcessInfo.processInfo.environment["AUTOSUB_DATA_DIR"]
+            .map { URL(fileURLWithPath: $0, isDirectory: true) } ?? defaultRoot
         controller = AutoSubController(root: root)
         controller.showWindow = { [weak self] in self?.showSettings() }
         controller.menuChanged = { [weak self] in self?.rebuildMenu() }
